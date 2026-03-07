@@ -926,6 +926,310 @@ h1 { text-align: center; }
     .masonry-responsive { -webkit-column-count: 3; column-count: 3; }
 }
 
+/* Home page rehaul */
+.home-rehaul {
+    display: grid;
+    grid-template-columns: 7fr 1.5fr 1.5fr;
+    grid-template-rows: 156px 156px auto;
+    grid-template-areas:
+        "profile time gif"
+        "profile about trainings"
+        "openwork code code";
+    gap: 0.75rem;
+}
+
+.home-profile { grid-area: profile; padding: 0; min-height: 320px; }
+.home-time { grid-area: gif; }
+.home-gif { grid-area: time; position: relative; padding: 1rem; overflow: hidden; }
+.home-about { grid-area: about; }
+.home-trainings { grid-area: trainings; }
+.home-code { grid-area: code; }
+.home-open-work { grid-area: openwork; }
+
+.home-profile .profile-card {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    padding: 1.6rem;
+}
+
+.home-profile__content {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 1.25rem;
+    align-items: center;
+    width: 100%;
+}
+
+.home-profile__pic {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border-width: 4px;
+}
+
+.home-profile__text .name {
+    margin: 0;
+    font-size: clamp(1.8rem, 3vw, 2.6rem);
+    text-align: left;
+    color: #fff;
+}
+
+.home-profile__text .title {
+    margin: 0.5rem 0 1rem;
+    font-size: clamp(1.15rem, 1.6vw, 1.8rem);
+    color: #fff;
+    line-height: 1.35;
+}
+
+.home-profile__occupation {
+    white-space: nowrap;
+    font-size: clamp(0.95rem, 1.05vw, 1.2rem) !important;
+    margin-bottom: 0.7rem !important;
+}
+
+.profile-contacts {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: nowrap;
+    margin-top: 0.65rem;
+}
+
+.profile-contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: clamp(0.78rem, 0.88vw, 0.95rem);
+    letter-spacing: 0.2px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 0.28rem 0.62rem;
+    width: fit-content;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.profile-contact-link .icon {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.8;
+    flex: 0 0 auto;
+}
+
+.profile-contact-link span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.profile-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.profile-social-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: #fff;
+    text-decoration: none;
+    font-size: clamp(0.78rem, 0.9vw, 0.95rem);
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.35);
+    border-radius: 999px;
+    padding: 0.28rem 0.62rem;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.profile-social-link .icon {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 auto;
+}
+
+.profile-contact-link:hover,
+.profile-social-link:hover {
+    background: rgba(255,255,255,0.22);
+    border-color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    transform: translateY(-1px);
+}
+
+.home-profile .social-icons { gap: 1.2rem; margin-top: 0.5rem; }
+.home-profile .social-link { width: 46px; height: 46px; }
+
+.home-time,
+.home-open-work {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 1.4rem 1.6rem;
+}
+
+.home-time,
+.home-gif,
+.home-about,
+.home-trainings {
+    min-height: 156px;
+    padding: 1rem;
+}
+
+.home-time__clock {
+    margin: 0;
+    font-family: 'JetBrains Mono', 'Quicksand', sans-serif;
+    font-size: clamp(1.2rem, 1.3vw, 1.55rem);
+}
+
+.home-time__meta {
+    margin: 0.2rem 0 0;
+    font-size: clamp(0.82rem, 0.82vw, 1rem);
+}
+
+.home-gif {
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    padding-bottom: 0.6rem;
+    gap: 0.4rem;
+}
+
+.home-gif .pixel-character {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.theme-action {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    border: 2px solid var(--item-border-color);
+    border-radius: 999px;
+    padding: 0.28rem 0.55rem;
+    cursor: pointer;
+    background: var(--item-bg);
+    color: var(--tab-text);
+    white-space: nowrap;
+    line-height: 1;
+}
+
+.theme-action input { display: none; }
+.theme-action svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+.theme-action .theme-action__icon--moon svg path { fill: currentColor; stroke: none; }
+.theme-action__icon--moon,
+.theme-action__text--dark { display: none; }
+.theme-action__icon--sun,
+.theme-action__text--light { display: inline-flex; }
+.theme-action input:checked ~ .theme-action__icon--sun,
+.theme-action input:checked ~ .theme-action__text--light { display: none; }
+.theme-action input:checked ~ .theme-action__icon--moon,
+.theme-action input:checked ~ .theme-action__text--dark { display: inline-flex; }
+
+.home-about,
+.home-trainings,
+.home-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1rem;
+}
+
+.home-about h3,
+.home-trainings h3,
+.home-code h3 {
+    margin: 0;
+    font-size: clamp(1.35rem, 1.45vw, 1.95rem);
+    letter-spacing: 1px;
+}
+
+.theme-action {
+    font-size: 0.75rem;
+    padding: 0.28rem 0.55rem;
+    gap: 0.35rem;
+}
+
+.theme-action svg { width: 12px; height: 12px; }
+
+.home-open-work h3 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(2rem, 2.6vw, 3rem);
+}
+
+.open-work__emails {
+    display: grid;
+    gap: 0.45rem;
+}
+
+.open-work__emails a {
+    color: inherit;
+    text-decoration: none;
+    font-size: clamp(1rem, 1.25vw, 1.3rem);
+}
+
+.open-work__emails a:hover { text-decoration: underline; }
+
+@media (max-width: 980px) {
+    .home-rehaul {
+        grid-template-columns: 1fr 1fr;
+        grid-template-areas:
+            "profile profile"
+            "time gif"
+            "about trainings"
+            "code code"
+            "openwork openwork";
+    }
+    .home-profile { min-height: 260px; }
+    .home-profile__content {
+        grid-template-columns: 140px 1fr;
+        gap: 1rem;
+    }
+    .home-profile__pic {
+        width: 140px;
+        height: 140px;
+    }
+}
+
+.trainings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 0.7rem;
+}
+
+.trainings-thumb-btn {
+    border: 2px solid var(--item-border-color);
+    border-radius: 8px;
+    background: var(--item-bg);
+    padding: 0.35rem;
+    cursor: pointer;
+}
+
+.trainings-thumb-btn:hover {
+    transform: translateY(-1px);
+}
+
+.trainings-thumb {
+    width: 100%;
+    height: 120px;
+    object-fit: contain;
+    display: block;
+}
+
 /* Image utilities inside masonry items */
 .masonry-item img { width: 100%; height: auto; display: block; }
 
@@ -1065,3 +1369,180 @@ h1 { text-align: center; }
    `sm:` or `md:` prefixes) directly in the HTML to keep styles consistent
    with the project's Tailwind-first approach.
 */
+
+/* About page rehaul */
+.about-rehaul {
+    display: grid;
+    grid-template-columns: 7fr 1.5fr 1.5fr;
+    grid-template-rows: 132px 132px minmax(200px, 1fr);
+    grid-template-areas:
+        "profile time theme"
+        "profile home home"
+        "profile core core";
+    gap: 0.65rem;
+    height: calc(100vh - 4rem);
+    max-height: calc(100vh - 4rem);
+    overflow: hidden;
+    margin: 0 auto;
+}
+
+.about-profile { grid-area: profile; padding: 0; overflow: hidden; }
+.about-time { grid-area: time; }
+.about-theme { grid-area: theme; }
+.about-home { grid-area: home; }
+.about-core { grid-area: core; }
+
+.about-time,
+.about-theme,
+.about-home {
+    min-height: 132px;
+    padding: 0.7rem;
+}
+
+.about-time {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-time__clock {
+    margin: 0;
+    font-family: 'JetBrains Mono', 'Quicksand', sans-serif;
+    font-size: clamp(1.2rem, 1.3vw, 1.55rem);
+}
+
+.about-time__meta {
+    margin: 0.2rem 0 0;
+    font-size: clamp(0.82rem, 0.82vw, 1rem);
+}
+
+.about-theme {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    padding-bottom: 0.6rem;
+    overflow: hidden;
+}
+
+.about-theme .pixel-character {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: cover;
+    object-position: center;
+    z-index: 0;
+}
+
+.about-home {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.about-home h3,
+.about-core h3 {
+    margin: 0;
+    font-size: clamp(1.18rem, 1.3vw, 1.66rem);
+    letter-spacing: 1px;
+}
+
+.about-profile__scroll {
+    height: 100%;
+    overflow: hidden;
+    padding: 0.85rem 0.95rem;
+}
+
+.about-profile__top-space { height: 0.35rem; }
+
+.about-profile__scroll h2 {
+    margin: 0.65rem 0 0.3rem;
+    font-size: clamp(1.04rem, 1.02vw, 1.16rem);
+    letter-spacing: 1px;
+}
+
+.resume-item {
+    border-top: 1px solid var(--item-border-color);
+    padding-top: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+.resume-item__row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+}
+
+.resume-item__row h3,
+.resume-item__row p {
+    margin: 0;
+    text-align: left;
+}
+
+.resume-item__row h3 {
+    font-size: clamp(0.96rem, 0.96vw, 1.1rem);
+}
+
+.resume-item__row span {
+    font-size: clamp(0.8rem, 0.8vw, 0.92rem);
+    opacity: 0.85;
+    white-space: nowrap;
+}
+
+.resume-item__sub { margin-top: 0.2rem; }
+
+.resume-item__sub p {
+    font-size: clamp(0.84rem, 0.84vw, 0.96rem);
+}
+
+.resume-points {
+    margin: 0.3rem 0 0;
+    padding-left: 0.9rem;
+}
+
+.resume-points li {
+    margin: 0.25rem 0;
+    font-size: clamp(0.8rem, 0.82vw, 0.92rem);
+    line-height: 1.33;
+}
+
+.about-core {
+    display: flex;
+    flex-direction: column;
+    padding: 0.75rem 0.85rem;
+    overflow: hidden;
+}
+
+.about-core__content {
+    margin-top: 0.35rem;
+    overflow: hidden;
+}
+
+.about-core__content p {
+    margin: 0 0 0.3rem;
+    font-size: clamp(0.82rem, 0.84vw, 0.95rem);
+    line-height: 1.35;
+}
+
+@media (max-width: 980px) {
+    .about-rehaul {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "profile profile"
+            "time theme"
+            "home home"
+            "core core";
+        min-height: auto;
+    }
+
+    .about-profile { min-height: 420px; }
+    .about-time,
+    .about-theme,
+    .about-home { min-height: 136px; }
+}

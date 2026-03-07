@@ -114,6 +114,14 @@ document.addEventListener('DOMContentLoaded', () => {
             const label = btn.getAttribute('data-modal-title') || 'Details';
             openModalFrom(selector, label);
         });
+        btn.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                const selector = btn.getAttribute('data-modal-source');
+                const label = btn.getAttribute('data-modal-title') || 'Details';
+                openModalFrom(selector, label);
+            }
+        });
     });
 
     // Close handlers
@@ -235,25 +243,25 @@ document.addEventListener('DOMContentLoaded', () => {
         setInterval(update, 1000);
     }
 
-    // Certificates: open modal with full image on click
-    document.querySelectorAll('.cert-thumb-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const src = btn.getAttribute('data-modal-image');
-            const title = btn.getAttribute('data-modal-title') || 'Certificate';
-            if (!src || !modal || !modalBody) return;
-            lastFocused = document.activeElement;
-            modalBody.innerHTML = '';
-            const img = document.createElement('img');
-            img.src = src;
-            img.alt = title;
-            img.className = 'modal-image';
-            modalBody.appendChild(img);
-            modalTitle.textContent = title;
-            modal.removeAttribute('hidden');
-            const closeBtn = modal.querySelector('[data-modal-close]');
-            if (closeBtn) closeBtn.focus();
-            document.body.style.overflow = 'hidden';
-        });
+    // Open full-size image in modal from any [data-modal-image] trigger.
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-modal-image]');
+        if (!btn || !modal || !modalBody) return;
+        const src = btn.getAttribute('data-modal-image');
+        const title = btn.getAttribute('data-modal-title') || 'Image';
+        if (!src) return;
+        lastFocused = document.activeElement;
+        modalBody.innerHTML = '';
+        const img = document.createElement('img');
+        img.src = src;
+        img.alt = title;
+        img.className = 'modal-image';
+        modalBody.appendChild(img);
+        modalTitle.textContent = title;
+        modal.removeAttribute('hidden');
+        const closeBtn = modal.querySelector('[data-modal-close]');
+        if (closeBtn) closeBtn.focus();
+        document.body.style.overflow = 'hidden';
     });
 
     // Certificates: enable interactive wheel/touch/drag scroll without changing sizes
